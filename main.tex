@@ -1,0 +1,228 @@
+% =================================================================
+% SciELO Preprints LaTeX template
+% Single-column amsart layout (11pt, 1in margins), derived from the
+% NRW preprint. Build with `make bib` (output in build/).
+% =================================================================
+\documentclass[11pt,reqno]{amsart}%
+
+\usepackage[T1]{fontenc}%
+\usepackage[utf8]{inputenc}%
+\usepackage{amssymb}%
+\usepackage{booktabs}%
+\usepackage{mathtools}%
+\usepackage{algorithm}%
+\usepackage{algpseudocode}%
+\usepackage{graphicx}%
+\usepackage[margin=1in]{geometry}%
+
+%% Theorem-like environments
+\theoremstyle{plain}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{lemma}{Lemma}%
+\newtheorem{corollary}{Corollary}%
+\newtheorem{proposition}[theorem]{Proposition}%
+\theoremstyle{remark}%
+\newtheorem{remark}{Remark}%
+\theoremstyle{definition}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+
+% -----------------------------------------------
+% TIKZ AND PGFPLOTS
+% -----------------------------------------------
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usetikzlibrary{calc,external}
+\usepgfplotslibrary{external}
+\tikzstyle{every node}=[font=\small]
+
+% -----------------------------------------------
+% FIGURE EXTERNALIZATION
+% -----------------------------------------------
+% The TikZ/pgfplots figures are externalized. Build with the accompanying
+% Makefile (`make bib`), which runs pdflatex with --output-directory=build
+% --shell-escape, so the externalized figure PDFs are written to build/.
+% Name each figure with \tikzsetnextfilename{...} before its tikzpicture.
+\tikzexternalize
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+% -----------------------------------------------
+% AUTHOR BLOCK
+% -----------------------------------------------
+% \authorinfo{Name}{Affiliation}{ORCID iD}{Extra line, e.g. e-mail; may be empty}
+\newcommand{\authorinfo}[4]{%
+  {\scshape #1}\\[1pt]
+  {\small #2}\\
+  {\small ORCID: \url{https://orcid.org/#3}}%
+  \if\relax\detokenize{#4}\relax\else\\{\small #4}\fi
+  \par
+}
+
+% Place author affiliations and ORCIDs directly below the author names
+% (amsart otherwise uppercases the author block and puts \address at the end).
+% Edit the \authorinfo entries below; separate authors with \medskip.
+\makeatletter
+\renewcommand{\@setauthors}{%
+  \begingroup
+  \trivlist \centering \footnotesize \@topsep30\p@\relax
+  \advance\@topsep by -\baselineskip
+  \item\relax \normalfont
+  \authorinfo{First A. Author}
+    {Department, University, Street Address, Postal Code City, State, Country}
+    {0000-0000-0000-0000}
+    {Corresponding author: \href{mailto:first.author@example.org}{first.author@example.org}}
+  \medskip
+  \authorinfo{Second B. Author}
+    {Department, University, Street Address, Postal Code City, State, Country}
+    {0000-0000-0000-0000}
+    {}
+  \endtrivlist
+  \endgroup
+}
+\makeatother
+
+\begin{document}
+
+% Optional short title in brackets is used in the running head.
+\title[Short Running Title]{Full Title of the Manuscript}
+
+% Short names in brackets are used in the running head.
+\author[F. A. Author]{First A. Author}
+\author[S. B. Author]{Second B. Author}
+
+\date{\today}
+
+\keywords{First keyword; second keyword; third keyword.}
+
+\begin{abstract}
+Abstract text goes here. State the problem, the approach, the main results and their significance in a single paragraph.
+\end{abstract}
+
+\maketitle
+
+%-------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+	Introduction text, with citations such as \cite{wirtinger1927,brandwood1983complex}. Number equations and refer to them as \eqref{eq:example}:
+
+\begin{equation} f(z) = 0,\ f:\mathbb{C}^n\to\mathbb{C}^n. \label{eq:example}\end{equation}
+
+	The main contributions of this paper are:
+
+\begin{enumerate}
+	\item first contribution;
+	\item second contribution.
+\end{enumerate}
+
+%-------------------------------------------------
+\section{Main results}\label{sec:results}
+
+\begin{definition}\label{def:example}
+	A definition.
+\end{definition}
+
+\begin{theorem}\label{theo:example}
+	A theorem statement.
+\end{theorem}
+
+\begin{proof}
+	The proof.
+\end{proof}
+
+\begin{remark}
+	A remark referring to Theorem \ref{theo:example}.
+\end{remark}
+
+	Algorithm \ref{alg:example} shows an example of pseudocode.
+
+\begin{algorithm}
+\caption{Example algorithm}\label{alg:example}
+\begin{algorithmic}[1]
+	\Require initial guess $z_0$, tolerance $\varepsilon$
+	\State $k \gets 0$
+	\While{$\lVert f(z_k)\rVert > \varepsilon$}
+		\State compute $z_{k+1}$ from $z_k$
+		\State $k \gets k+1$
+	\EndWhile
+	\State \Return $z_k$
+\end{algorithmic}
+\end{algorithm}
+
+%-------------------------------------------------
+\section{Examples}\label{sec:examples}
+
+	Table \ref{tab:example} and Fig. \ref{fig:example} show a table and an externalized pgfplots figure.
+
+\begin{table}[h]
+\centering
+\caption{Example table.}\label{tab:example}
+\begin{tabular}{lcc}
+	\toprule
+	Case & Value 1 & Value 2 \\
+	\midrule
+	A & $1.00$ & $2.00$ \\
+	B & $3.00$ & $4.00$ \\
+	\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htb!]
+\centering
+\tikzsetnextfilename{example_plot}
+\begin{tikzpicture}
+	\begin{axis}[
+		width = 0.7\columnwidth,
+		height = 0.7/1.618*\columnwidth,
+		xlabel = {$x$},
+		ylabel = {$y$},
+		grid = major,
+	]
+		\addplot[blue, thick, domain=0:2*pi, samples=100] {sin(deg(x))};
+	\end{axis}
+\end{tikzpicture}
+% For raster images in assets/, use instead:
+% \includegraphics[width=0.7\columnwidth]{assets/figure.png}
+\caption{Example figure.}\label{fig:example}
+\end{figure}
+
+%-------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+
+	Conclusion text.
+
+%-------------------------------------------------
+% Closing statements
+%-------------------------------------------------
+\section*{Author contributions}
+
+	Describe each author's contributions, e.g. using the CRediT roles: Conceptualization, Data curation, Formal analysis, Funding acquisition, Investigation, Methodology, Project administration, Resources, Software, Supervision, Validation, Visualization, Writing -- original draft, and Writing -- review \& editing.
+
+\section*{Funding}
+
+	List funding agencies and grant numbers.
+
+\section*{Data availability statement}
+
+	No datasets were generated or analyzed during the current study.
+
+\section*{Code availability statement}
+
+	The code can be found at \url{https://github.com/example/repository}.
+
+\section*{AI usage statement}
+
+	Artificial intelligence tools were not used in the writing of this paper.
+
+\section*{Conflict of interest statement}
+
+	The authors declare no conflicts of interest.
+
+\bibliographystyle{oup-abbrvnat}
+\bibliography{references}
+
+\end{document}

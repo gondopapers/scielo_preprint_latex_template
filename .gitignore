@@ -1,0 +1,26 @@
+# Build directory (Makefile output, externalized figures)
+build/
+
+# LaTeX auxiliary files (in case of in-place compilation)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.auxlock
+
+# TikZ externalization artifacts
+*.dpth
+*.md5
+*-figure*.pdf
+
+# Editor / OS clutter
+*~
+*.swp
+.DS_Store
