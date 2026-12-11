@@ -8,3 +8,7 @@ Single-column `amsart` template (11pt, 1in margins) for SciELO Preprints submiss
 - Closing statements required by SciELO: author contributions, funding, data and code   availability, AI usage and conflict of interest.
 
 Build with `make bib` (pdflatex + bibtex, `--shell-escape`, output in `build/`);`make all` also opens the PDF. TikZ/pgfplots figures are externalized into `build/`.
+
+## License
+
+The template is released under the MIT License (see `LICENSE`). Manuscripts written with it can carry their own license; SciELO Preprints publishes under CC BY 4.0.
